@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* Class-based dark mode so the toggle can override the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f7fb;
+  --surface: #ffffff;
+  --surface-2: #eef0f7;
+  --border: #e2e5f0;
+  --foreground: #14162b;
+  --muted: #5d6280;
+  --brand: #6d4aff;
+  --brand-2: #ff4d8d;
+  --brand-contrast: #ffffff;
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+
+.dark {
+  --background: #0c0d1a;
+  --surface: #151729;
+  --surface-2: #1d2038;
+  --border: #2a2e4d;
+  --foreground: #eef0ff;
+  --muted: #9ba1c7;
+  --brand: #8b6dff;
+  --brand-2: #ff6fa3;
+  --brand-contrast: #ffffff;
+  --success: #34d399;
+  --danger: #f87171;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Memory-game card flip */
+.flip-scene {
+  perspective: 800px;
+}
+.flip-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s;
+}
+.flip-card[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
